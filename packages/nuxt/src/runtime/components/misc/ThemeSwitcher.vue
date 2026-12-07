@@ -159,7 +159,7 @@ function shuffleTheme(): void {
               rounded="full"
               square="6.5"
               :class="[currentPrimaryThemeName === key ? 'ring-2' : 'scale-93']"
-              ring="primary offset-4 offset-base"
+              ring="offset-4 primary offset-base"
               :aria-label="`Primary Color: ${key}`"
               @click="updatePrimaryTheme(key)"
             />
@@ -181,7 +181,7 @@ function shuffleTheme(): void {
               rounded="full"
               square="6.5"
               :aria-label="`Gray Color: ${key}`"
-              ring="gray offset-4 offset-base"
+              ring="offset-4 gray offset-base"
               @click="updateGrayTheme(key)"
             />
           </div>
@@ -248,7 +248,7 @@ function shuffleTheme(): void {
         <div class="space-y-1">
           <Label for="theme" class="text-xs">Mode</Label>
 
-          <div class="flex justify-around py-1.5 space-x-2">
+          <div class="flex justify-around space-x-2 py-1.5">
             <Button
               btn="solid-gray"
               :class="{ 'ring-2 ring-primary': colorMode.preference === 'system' }"

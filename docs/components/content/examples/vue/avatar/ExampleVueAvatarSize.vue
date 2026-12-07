@@ -21,7 +21,7 @@
     />
 
     <NAvatar
-      size="sm:3xl md:4xl lg:5xl"
+      size="lg:5xl md:4xl sm:3xl"
       src="/images/avatar.png"
     />
   </div>

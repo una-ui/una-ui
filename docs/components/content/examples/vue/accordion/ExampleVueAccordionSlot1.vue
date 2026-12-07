@@ -34,7 +34,7 @@ const openItems = ref<string>()
   >
     <template #trigger="{ item, index, open }">
       <NButton
-        btn="solid-gray block"
+        btn="block solid-gray"
         :class="[
           open ? 'ring-0 rounded-b-none border border-primary border-b-0' : '',
         ]"
@@ -43,7 +43,7 @@ const openItems = ref<string>()
       >
         <template #leading>
           <div class="h-6 w-6 flex items-center justify-center rounded-full bg-inverted">
-            <span text="inverted sm">{{ index + 1 }}</span>
+            <span text="sm inverted">{{ index + 1 }}</span>
           </div>
         </template>
 
