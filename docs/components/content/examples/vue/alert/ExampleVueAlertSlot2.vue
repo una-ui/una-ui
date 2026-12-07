@@ -4,7 +4,7 @@
       There were some errors with your submission
     </template>
     <template #description>
-      <ul role="list" class="list-disc pl-4.5 space-y-1">
+      <ul role="list" class="list-disc space-y-1 pl-4.5">
         <li>The team name must be a string.</li>
         <li>The team name must be at least 1 character.</li>
       </ul>

@@ -32,7 +32,7 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate()
     <div class="flex items-stretch space-x-4">
       <ReuseTemplate :data="tags" section="Tags" class="h-72 w-34" />
       <NScrollArea orientation="horizontal" class="w-96 whitespace-nowrap border rounded-md">
-        <div class="w-max flex p-4 space-x-4">
+        <div class="w-max flex space-x-4 p-4">
           <div v-for="artwork, idx in works" :key="idx">
             <figure class="shrink-0">
               <div class="overflow-hidden rounded-md">
