@@ -35,11 +35,12 @@ export const staticSelect: Record<`${SelectPrefix}-${string}` | SelectPrefix, st
   'select-item-indicator': 'absolute right-2 size-1.1428571428571428em flex items-center justify-center',
   'select-item-indicator-icon': 'i-check',
 
-  'select-viewport': 'p-1',
+  // keeps the down arrow's room when it hides, so the list can't bounce under the pointer
+  'select-viewport': 'p-1 [:has(>.select-scroll-up-button,>.select-scroll-down-button)>&]:mb-[calc(0.5rem+1em)]',
   'select-viewport-popper': 'h-[--reka-select-trigger-height] w-full min-w-[--reka-select-trigger-width]',
 
   'select-scroll-up-button': 'select-scroll',
-  'select-scroll-down-button': 'select-scroll',
+  'select-scroll-down-button': 'select-scroll absolute inset-x-0 bottom-0',
   'select-scroll-up-button-icon': 'i-lucide-chevron-up',
   'select-scroll-down-button-icon': 'i-lucide-chevron-down',
 
