@@ -1,109 +1,113 @@
-<script setup lang="ts">
-const username = ref('')
-
-const DIALOG_VARIANTS = [{
-  label: 'Default',
-  una: {},
-}, {
-  label: 'Custom Animation',
-  una: {
-    dialogOverlay: 'data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out animate-duration-250',
-    dialogContent: 'data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out animate-duration-250',
-  },
-}, {
-  label: 'Custom Size',
-  una: {
-    dialogContent: 'max-w-xl',
-  },
-}] as const
-</script>
-
 <template>
-  <div class="grid grid-cols-2 gap-2">
-    <!-- Variants -->
-    <NDialog
-      v-for="variant in DIALOG_VARIANTS"
-      :key="variant.label"
-      title="Edit profile"
-      description="Make changes to your profile here. Click save when you're done."
-      :una="variant.una"
-    >
-      <template #trigger>
-        <NButton btn="outline">
-          {{ variant.label }}
-        </NButton>
-      </template>
-
-      <div class="grid gap-4 py-4">
-        <div class="grid grid-cols-4 items-center gap-4">
-          <NLabel for="name" class="text-right">
-            Name
-          </NLabel>
-          <NInput id="name" v-model="username" :una="{ inputWrapper: 'col-span-3' }" />
-        </div>
-        <div class="grid grid-cols-4 items-center gap-4">
-          <NLabel for="username" class="text-right">
-            Username
-          </NLabel>
-          <NInput id="username" v-model="username" :una="{ inputWrapper: 'col-span-3' }" />
-        </div>
-      </div>
-
-      <template #footer>
-        <NButton type="submit" label="Save changes" />
-      </template>
-    </NDialog>
-
-    <!-- Prevent close -->
-    <NDialog
-      prevent-close
-      title="Prevent close"
-      description="This dialog cannot be closed by clicking outside of it"
-    >
-      <template #trigger>
-        <NButton btn="outline">
-          Prevent close
-        </NButton>
-      </template>
-
-      <div class="grid gap-2">
-        <NSkeleton class="h-10" />
-        <NSkeleton class="h-30" />
-        <NSkeleton class="h-30" />
-      </div>
-    </NDialog>
-
-    <!-- No title and description -->
+  <div class="flex flex-col items-start gap-4 md:flex-row">
     <NDialog>
-      <template #trigger>
-        <NButton btn="outline">
-          No title and description
-        </NButton>
-      </template>
-
-      <div class="grid gap-2">
-        <NSkeleton class="h-10" />
-        <NSkeleton class="h-30" />
-      </div>
+      <form>
+        <NDialogTrigger as-child>
+          <NButton btn="outline-gray">
+            Edit Profile
+          </NButton>
+        </NDialogTrigger>
+        <NDialogContent class="sm:max-w-[425px]">
+          <NDialogHeader>
+            <NDialogTitle>Edit profile</NDialogTitle>
+            <NDialogDescription>
+              Make changes to your profile here. Click save when you're
+              done.
+            </NDialogDescription>
+          </NDialogHeader>
+          <div class="grid gap-4">
+            <div class="grid gap-3">
+              <NLabel for="name-1">
+                Name
+              </NLabel>
+              <NInput id="name-1" name="name" default-value="Pedro Duarte" />
+            </div>
+            <div class="grid gap-3">
+              <NLabel for="username-1">
+                Username
+              </NLabel>
+              <NInput id="username-1" name="username" default-value="@peduarte" />
+            </div>
+          </div>
+          <NDialogFooter>
+            <NDialogClose as-child>
+              <NButton btn="outline-gray">
+                Cancel
+              </NButton>
+            </NDialogClose>
+            <NButton type="submit">
+              Save changes
+            </NButton>
+          </NDialogFooter>
+        </NDialogContent>
+      </form>
     </NDialog>
 
-    <!-- No close button -->
-    <NDialog
-      :show-close="false"
-      title="No close button"
-      description="This dialog has no close button"
-    >
-      <template #trigger>
-        <NButton btn="outline">
-          No close button
+    <NDialog>
+      <NDialogTrigger as-child>
+        <NButton btn="outline-gray">
+          Scrollable Content
         </NButton>
-      </template>
+      </NDialogTrigger>
+      <NDialogContent class="sm:max-w-[425px]">
+        <NDialogHeader>
+          <NDialogTitle>Scrollable Content</NDialogTitle>
+          <NDialogDescription>
+            This is a dialog with scrollable content.
+          </NDialogDescription>
+        </NDialogHeader>
+        <div class="max-h-[500px] overflow-y-auto px-6 text-sm -mx-6">
+          <h4 class="mb-4 text-lg font-medium leading-none">
+            Lorem Ipsum
+          </h4>
+          <p v-for="index in 10" :key="index" class="mb-4 leading-normal">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+            enim ad minim veniam, quis nostrud exercitation ullamco laboris
+            nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+            reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+            sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </p>
+        </div>
+      </NDialogContent>
+    </NDialog>
 
-      <div class="grid gap-2">
-        <NSkeleton class="h-10" />
-        <NSkeleton class="h-30" />
-        <NSkeleton class="h-30" />
-      </div>
+    <NDialog>
+      <NDialogTrigger as-child>
+        <NButton btn="outline-gray">
+          Sticky Footer
+        </NButton>
+      </NDialogTrigger>
+      <NDialogContent class="sm:max-w-lg">
+        <NDialogHeader>
+          <NDialogTitle>Scrollable Content</NDialogTitle>
+          <NDialogDescription>
+            This is a dialog with scrollable content.
+          </NDialogDescription>
+        </NDialogHeader>
+        <div class="max-h-[500px] overflow-y-auto px-6 text-sm -mx-6">
+          <h4 class="mb-4 text-lg font-medium leading-none">
+            Lorem Ipsum
+          </h4>
+          <p v-for="index in 10" :key="index" class="mb-4 leading-normal">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+            enim ad minim veniam, quis nostrud exercitation ullamco laboris
+            nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+            reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+            sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </p>
+        </div>
+        <NDialogFooter>
+          <NDialogClose as-child>
+            <NButton btn="outline-gray">
+              Close
+            </NButton>
+          </NDialogClose>
+        </NDialogFooter>
+      </NDialogContent>
     </NDialog>
   </div>
 </template>
