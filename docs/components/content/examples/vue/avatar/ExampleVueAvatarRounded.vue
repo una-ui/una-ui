@@ -12,7 +12,7 @@
 
     <NAvatar
       src="/images/avatar.png"
-      rounded="t-none b-full"
+      rounded="b-full t-none"
     />
 
     <NAvatar
@@ -22,7 +22,7 @@
 
     <NAvatar
       src="/images/avatar.png"
-      rounded="t-none r-full b-full l-none"
+      rounded="b-full l-none r-full t-none"
     />
   </div>
 </template>

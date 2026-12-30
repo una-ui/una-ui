@@ -1,5 +1,5 @@
 <template>
-  <div class="py-10 space-y-10">
+  <div class="space-y-10 py-10">
     <NSeparator separator-position="right">
       <NAvatar
         size="lg"

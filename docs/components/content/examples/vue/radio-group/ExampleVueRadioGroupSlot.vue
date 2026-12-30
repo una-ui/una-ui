@@ -37,7 +37,7 @@ const options = [
       v-for="option in options"
       :key="option.id"
       :for="option.id"
-      class="flex cursor-pointer items-start border rounded-lg p-4 transition-colors space-x-3 hover:bg-gray-50 dark:hover:bg-gray-900"
+      class="flex cursor-pointer items-start space-x-3 border rounded-lg p-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-900"
     >
       <NRadioGroupItem
         :id="option.id"

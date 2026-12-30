@@ -42,7 +42,7 @@ async function onValidating() {
 
 <template>
   <form
-    class="mx-auto max-w-sm p-4 space-y-4"
+    class="mx-auto max-w-sm space-y-4 p-4"
     @submit.prevent="onValidating()"
   >
     <NFormField

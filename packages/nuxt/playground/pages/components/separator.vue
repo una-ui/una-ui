@@ -15,7 +15,7 @@
       class="my-4"
       label="Or"
     />
-    <div class="h-5 flex items-center text-sm space-x-4">
+    <div class="h-5 flex items-center space-x-4 text-sm">
       <div>Blog</div>
       <NSeparator orientation="vertical" />
       <div>Docs</div>

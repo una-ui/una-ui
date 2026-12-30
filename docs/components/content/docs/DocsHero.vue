@@ -10,7 +10,7 @@ const { copy, copied } = useClipboard({ source })
 <template>
   <div grid="~ cols-1 lg:cols-5" class="my-10 gap-x-30 gap-y-5 lg:my-30 md:my-20 sm:my-15">
     <!-- left section -->
-    <div col="lg:span-3 span-1" class="flex flex-col items-center gap-y-3 lg:items-start sm:gap-y-8 lg:px-0 sm:px-25">
+    <div col="span-1 lg:span-3" class="flex flex-col items-center gap-y-3 lg:items-start sm:gap-y-8 lg:px-0 sm:px-25">
       <NButton
         to="https://github.com/una-ui/una-ui/releases"
         target="blank"
@@ -22,7 +22,7 @@ const { copy, copied } = useClipboard({ source })
         v{{ version }}
       </NButton>
 
-      <div flex="~ col" class="text-center space-y-1 lg:text-left lg:space-y-2">
+      <div flex="~ col" class="space-y-1 text-center lg:text-left lg:space-y-2">
         <h1 class="text-5xl font-bold lg:text-7xl">
           <span class="from-$c-brand-next to-primary bg-gradient-to-r bg-clip-text text-transparent">
             Una UI

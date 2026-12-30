@@ -27,7 +27,7 @@ const works: Artwork[] = [
 <template>
   <div class="grid w-full place-items-center">
     <NScrollArea orientation="horizontal" class="h-72 w-96 border rounded-md">
-      <div class="w-max flex p-4 space-x-4">
+      <div class="w-max flex space-x-4 p-4">
         <div v-for="artwork in works" :key="artwork.id">
           <figure class="shrink-0">
             <div class="overflow-hidden rounded-md">

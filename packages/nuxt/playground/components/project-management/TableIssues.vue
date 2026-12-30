@@ -514,7 +514,7 @@ const alertDialogData = reactive<{
       </div>
 
       <div class="ml-auto flex items-center space-x-6 lg:space-x-8">
-        <div class="hidden items-center text-sm font-medium sm:flex space-x-2">
+        <div class="hidden items-center space-x-2 text-sm font-medium sm:flex">
           <span class="text-nowrap">Rows per page</span>
           <NSelect
             :items="[5, 10, 20, 30, 40, 50]"

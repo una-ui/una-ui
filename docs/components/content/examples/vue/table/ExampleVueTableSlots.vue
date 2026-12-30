@@ -188,7 +188,7 @@ const table = useTemplateRef<Table<Person>>('table')
       </div>
       <div class="flex items-center space-x-6 lg:space-x-8">
         <div
-          class="hidden items-center justify-center text-sm font-medium sm:flex space-x-2"
+          class="hidden items-center justify-center space-x-2 text-sm font-medium sm:flex"
         >
           <span class="text-nowrap">
             Rows per page

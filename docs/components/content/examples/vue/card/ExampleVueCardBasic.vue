@@ -25,7 +25,7 @@ const notifications = [
         class: 'grid gap-4',
       }"
     >
-      <div class="flex items-center border rounded-md p-4 space-x-4">
+      <div class="flex items-center space-x-4 border rounded-md p-4">
         <NIcon name="i-lucide-bell" square="6" />
         <div class="flex-1 space-y-1">
           <p class="text-sm font-medium leading-none">

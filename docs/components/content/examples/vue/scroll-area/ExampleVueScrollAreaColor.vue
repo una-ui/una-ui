@@ -155,7 +155,7 @@ const events = [
               <h5 class="font-medium">
                 {{ event.title }}
               </h5>
-              <div class="flex items-center text-sm space-x-2">
+              <div class="flex items-center space-x-2 text-sm">
                 <span>📅 {{ event.date }}</span>
                 <span>•</span>
                 <span>📍 {{ event.location }}</span>
